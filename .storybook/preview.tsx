@@ -1,13 +1,6 @@
 import type { Preview } from '@storybook/react-vite';
-
 import { ThemeProvider } from '../src/theme/ThemeProvider';
-
-import {
-  arEG,
-  enUS,
-  LocaleContext,
-  ruRU,
-} from '../src/components/Calendar/locale';
+import { arEG, enUS, LocaleContext, ruRU, } from '../src/components/Calendar/locale';
 
 const locales = {
   'ru-RU': ruRU,
