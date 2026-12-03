@@ -96,19 +96,26 @@ const meta = {
     },
 
     startIcon: {
+      description: 'Иконка, отображаемая слева от текста кнопки',
       control: false,
     },
 
     endIcon: {
+      description: 'Иконка, отображаемая справа от текста кнопки',
       control: false,
     },
 
     ref: {
+      description: 'Ссылка на DOM-элемент кнопки или ссылки',
       control: false,
     },
 
     onClick: {
+      description: 'Обработчик клика по кнопке',
       control: false,
+      table: {
+        category: 'События',
+      },
     },
   },
 

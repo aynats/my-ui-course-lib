@@ -43,7 +43,10 @@ const meta = {
 		docs: {
 			description: {
 				component:
-					'Календарь для выбора даты. Поддерживает навигацию по месяцам, ограничения дат, клавиатурное управление и локализацию.',
+					'Календарь для выбора даты. Поддерживает навигацию по месяцам, ограничения дат, \
+					клавиатурное управление и локализацию. Поддерживает разные локали, включая русский \
+					(ru-RU), английский (en-US) и арабский (ar-EG). Учитывает направление письма: \
+					LTR (слева направо) и RTL (справа налево).',
 			},
 		},
 	},
@@ -58,40 +61,75 @@ const meta = {
 
 	argTypes: {
 		value: {
-			description: 'Выбранная дата',
+			description: 'Текущая выбранная дата. null — дата не выбрана.',
 			control: false,
+			table: {
+				category: 'Значения',
+			},
 		},
-		month: {
-			description: 'Отображаемый месяц',
-			control: false,
-		},
+
 		onValueChange: {
-			description: 'Вызывается при выборе даты',
+			description: 'Вызывается при выборе даты. Получает объект Date.',
 			control: false,
+			table: {
+				category: 'События',
+			},
 		},
+
+		month: {
+			description: 'Месяц, отображаемый в календаре.',
+			control: false,
+			table: {
+				category: 'Значения',
+			},
+		},
+
 		onMonthChange: {
-			description: 'Вызывается при смене месяца',
+			description: 'Вызывается при переключении месяца. Получает первый день нового месяца.',
 			control: false,
+			table: {
+				category: 'События',
+			},
 		},
+
 		minDate: {
-			description: 'Минимальная доступная дата',
+			description: 'Самая ранняя доступная для выбора дата.',
 			control: false,
+			table: {
+				category: 'Ограничения',
+			},
 		},
+
 		maxDate: {
-			description: 'Максимальная доступная дата',
+			description: 'Самая поздняя доступная для выбора дата.',
 			control: false,
+			table: {
+				category: 'Ограничения',
+			},
 		},
+
 		isDateDisabled: {
-			description: 'Функция для отключения отдельных дат',
+			description: 'Функция, возвращающая true для дат, которые нельзя выбрать.',
 			control: false,
+			table: {
+				category: 'Ограничения',
+			},
 		},
+
 		autoFocus: {
-			description: 'Автоматически установить фокус на дату',
+			description: 'Автоматически устанавливает фокус на выбранную дату.',
 			control: 'boolean',
+			table: {
+				category: 'Поведение',
+			},
 		},
+
 		className: {
-			description: 'Дополнительный CSS-класс',
+			description: 'Дополнительный CSS-класс корневого элемента.',
 			control: 'text',
+			table: {
+				category: 'Оформление',
+			},
 		},
 	},
 
