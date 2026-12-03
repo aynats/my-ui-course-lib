@@ -3,7 +3,7 @@ import type { KeyboardEvent } from 'react';
 import {
   addDays, addMonths, getDateKey, getMonthWeeks, isDayDisabled,
   isSameDay, startOfDay, startOfMonth,
-} from './calendar.utils';
+} from './Calendar.utils';
 
 import {
   createCalendarFormatters, formatMonthTitle, getWeekdayLabels, useLocale,
