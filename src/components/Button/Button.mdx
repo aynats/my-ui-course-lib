@@ -1,0 +1,224 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Components/Button/Usage" />
+
+# Button — примеры использования
+
+Кнопка поддерживает три визуальных варианта (`fill`, `outline`, `text`),
+три размера (`S`, `M`, `L`), две плотности (`default`, `compact`),
+иконки слева и справа, режим ссылки (`as="a"`), а также
+кастомизацию через токены `ThemeProvider`. Работает в LTR и RTL —
+иконки автоматически отражаются в RTL-контексте.
+
+## Базовое использование
+
+```tsx
+import { Button } from './components/Button/Button';
+
+function App() {
+  return (
+    <Button onClick={() => console.log('Кнопка нажата')}>
+      Сохранить
+    </Button>
+  );
+}
+
+export default App;
+```
+
+По умолчанию: `variant="fill"`, `size="M"`, `density="default"`.
+
+## Варианты
+
+```tsx
+import { Button } from './components/Button/Button';
+
+function App() {
+  return (
+    <div style={{ display: 'flex', gap: 12 }}>
+      <Button variant="fill">Fill</Button>
+      <Button variant="outline">Outline</Button>
+      <Button variant="text">Text</Button>
+    </div>
+  );
+}
+
+export default App;
+```
+
+## Размеры
+
+```tsx
+import { Button } from './components/Button/Button';
+
+function App() {
+  return (
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+      <Button size="S">Small</Button>
+      <Button size="M">Medium</Button>
+      <Button size="L">Large</Button>
+    </div>
+  );
+}
+
+export default App;
+```
+
+## Плотность
+
+`density="compact"` убирает минимальную ширину и уменьшает горизонтальные отступы —
+удобно для кнопок с иконкой в узких местах (тулбары, чипы).
+
+```tsx
+import { Button } from './components/Button/Button';
+import { CalendarIcon } from './components/CalendarIcon/CalendarIcon';
+
+function App() {
+  return (
+    <div style={{ display: 'flex', gap: 12 }}>
+      <Button density="default">Обычная</Button>
+      <Button density="compact" startIcon={<CalendarIcon />}>
+        Сегодня
+      </Button>
+    </div>
+  );
+}
+
+export default App;
+```
+
+## Иконки
+
+Иконки передаются через `startIcon` / `endIcon` и помечаются `aria-hidden="true"`
+(декоративные). Текст кнопки остаётся доступным именем для скринридеров.
+
+```tsx
+import { Button } from './components/Button/Button';
+import { CalendarIcon } from './components/CalendarIcon/CalendarIcon';
+
+function App() {
+  return (
+    <div style={{ display: 'flex', gap: 12 }}>
+      <Button startIcon={<CalendarIcon />}>
+        С иконкой слева
+      </Button>
+
+      <Button endIcon={<CalendarIcon />}>
+        С иконкой справа
+      </Button>
+    </div>
+  );
+}
+
+export default App;
+```
+
+## Отключённая кнопка
+
+В состоянии `disabled` клик не вызывает `onClick`, фокус недоступен,
+курсор меняется на `not-allowed`, а цвета берутся из `*Disabled`-токенов темы.
+
+```tsx
+import { Button } from './components/Button/Button';
+
+function App() {
+  return (
+    <Button disabled onClick={() => console.log('не вызовется')}>
+      Недоступно
+    </Button>
+  );
+}
+
+export default App;
+```
+
+## Кнопка-ссылка
+
+С `as="a"` компонент рендерит `<a>` с тем же набором классов и иконок.
+`disabled` для ссылки не поддерживается (исключён из пропсов типа).
+
+```tsx
+import { Button } from './components/Button/Button';
+
+function App() {
+  return (
+    <Button as="a" href="https://example.com">
+      Перейти на сайт
+    </Button>
+  );
+}
+
+export default App;
+```
+
+## Темы и токены
+
+`ThemeProvider` можно вложить, чтобы переопределить токены кнопки локально —
+цвета фона, hover, active, disabled, радиус, отступы, минимальные ширины и т.д.
+
+```tsx
+import { Button } from './components/Button/Button';
+import { ThemeProvider } from './theme/ThemeProvider';
+
+function App() {
+  return (
+    <ThemeProvider theme="light">
+      <div style={{ display: 'flex', gap: 12 }}>
+        <Button>Тема по умолчанию</Button>
+
+        <ThemeProvider
+          tokens={{
+            buttonFillBg: '#7C3AED',
+            buttonFillBgHover: '#6D28D9',
+            buttonFillBgActive: '#5B21B6',
+            buttonBorderRadius: '20px',
+            buttonOutlineTextColor: '#5B21B6',
+          }}
+        >
+          <Button>Фиолетовая тема</Button>
+          <Button variant="outline" size="L">
+            Outline
+          </Button>
+        </ThemeProvider>
+      </div>
+    </ThemeProvider>
+  );
+}
+
+export default App;
+```
+
+## Ссылка на DOM-элемент
+
+`Button` пробрасывает `ref` на корневой `<button>` (или `<a>` при `as="a"`).
+
+```tsx
+import { useRef } from 'react';
+import { Button } from './components/Button/Button';
+
+function App() {
+  const buttonRef = useRef<HTMLButtonElement>(null);
+
+  return (
+    <Button
+      ref={buttonRef}
+      onClick={() => {
+        buttonRef.current?.focus();
+        console.log(buttonRef.current);
+      }}
+    >
+      Сфокусироваться на себе
+    </Button>
+  );
+}
+
+export default App;
+```
+
+## Доступность
+
+- Корневой `<button>` получает `type="button"` по умолчанию — форма не отправляется
+  случайно. Переопределяется пропсом `type`.
+- `focus-visible` рисует внешний outline из `outlineColor` токена.
+- Иконки помечены `aria-hidden`, поэтому доступное имя — текст кнопки.
+- В RTL-контексте (`dir="rtl"`) иконки автоматически отражаются.
