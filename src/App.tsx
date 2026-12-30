@@ -17,7 +17,7 @@ import {
   LocaleContext,
   ruRU,
 } from './components/Calendar/locale';
-import { startOfDay, startOfMonth } from './components/Calendar/calendar.utils';
+import { startOfDay, startOfMonth } from './components/Calendar/Calendar.utils';
 
 const locales = {
   'ru-RU': ruRU,

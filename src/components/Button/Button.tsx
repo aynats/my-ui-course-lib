@@ -33,6 +33,7 @@ export type ButtonProps = AsButtonProps | AsLinkProps;
 
 export const Button = (props: ButtonProps) => {
   const {
+    as,
     variant = 'fill',
     size = 'M',
     className = '',
@@ -40,6 +41,7 @@ export const Button = (props: ButtonProps) => {
     children,
     startIcon,
     endIcon,
+    ...rest
   } = props;
 
   const buttonClasses = [
@@ -71,30 +73,25 @@ export const Button = (props: ButtonProps) => {
     </>
   );
 
-  if (props.as === 'a') {
-    const {
-      as,
-      ref,
-      variant,
-      size,
-      density,
-      className,
-      children,
-      startIcon,
-      endIcon,
-      ...rest } = props;
+  if (as === 'a') {
+    const { ref, type, ...linkRest } = rest as
+      ComponentPropsWithRef<'a'>;
 
     return (
-      <a ref={ref} className={buttonClasses} {...rest}>
+      <a ref={ref} className={buttonClasses} {...linkRest}>
         {content}
       </a>
     );
   }
 
-  const { as, ref, type = 'button', ...rest } = props;
+  const {
+    ref,
+    type = 'button',
+    ...buttonRest
+  } = rest as ComponentPropsWithRef<'button'>;
 
   return (
-    <button ref={ref} type={type} className={buttonClasses} {...rest}>
+    <button ref={ref} type={type} className={buttonClasses} {...buttonRest}>
       {content}
     </button>
   );

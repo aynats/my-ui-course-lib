@@ -1,0 +1,201 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Components/Calendar/Usage" />
+
+# Calendar — примеры использования
+
+Календарь поддерживает локализацию и направление письма LTR и RTL.
+
+```tsx
+import { useState } from 'react';
+import { Calendar } from './components/Calendar/Calendar';
+import {
+  LocaleContext,
+  ruRU,
+} from './components/Calendar/locale';
+import { ThemeProvider } from './theme/ThemeProvider';
+
+function App() {
+  const [date, setDate] = useState<Date | null>(
+    new Date(2026, 10, 15),
+  );
+
+  const [month, setMonth] = useState<Date>(
+    new Date(2026, 10, 1),
+  );
+
+  return (
+    <ThemeProvider theme="light">
+      <LocaleContext.Provider value={ruRU}>
+        <div dir={ruRU.dir}>
+          <Calendar
+            value={date}
+            onValueChange={setDate}
+            month={month}
+            onMonthChange={setMonth}
+          />
+
+          <p>
+            Выбранная дата:{' '}
+            {date
+              ? date.toLocaleDateString('ru-RU')
+              : 'Не выбрана'}
+          </p>
+        </div>
+      </LocaleContext.Provider>
+    </ThemeProvider>
+  );
+}
+
+export default App;
+```
+
+## Английская локаль
+
+```tsx
+import { useState } from 'react';
+import { Calendar } from './components/Calendar/Calendar';
+import {
+  enUS,
+  LocaleContext,
+} from './components/Calendar/locale';
+import { ThemeProvider } from './theme/ThemeProvider';
+
+function App() {
+  const [date, setDate] = useState<Date | null>(
+    new Date(2026, 10, 15),
+  );
+
+  const [month, setMonth] = useState<Date>(
+    new Date(2026, 10, 1),
+  );
+
+  return (
+    <ThemeProvider theme="light">
+      <LocaleContext.Provider value={enUS}>
+        <div dir={enUS.dir} lang={enUS.locale}>
+          <Calendar
+            value={date}
+            onValueChange={setDate}
+            month={month}
+            onMonthChange={setMonth}
+          />
+        </div>
+      </LocaleContext.Provider>
+    </ThemeProvider>
+  );
+}
+
+export default App;
+```
+
+## Арабская локаль (RTL)
+
+```tsx
+import { useState } from 'react';
+import { Calendar } from './components/Calendar/Calendar';
+import {
+  arEG,
+  LocaleContext,
+} from './components/Calendar/locale';
+import { ThemeProvider } from './theme/ThemeProvider';
+
+function App() {
+  const [date, setDate] = useState<Date | null>(
+    new Date(2026, 10, 15),
+  );
+
+  const [month, setMonth] = useState<Date>(
+    new Date(2026, 10, 1),
+  );
+
+  return (
+    <ThemeProvider theme="light">
+      <LocaleContext.Provider value={arEG}>
+        <div dir={arEG.dir} lang={arEG.locale}>
+          <Calendar
+            value={date}
+            onValueChange={setDate}
+            month={month}
+            onMonthChange={setMonth}
+          />
+        </div>
+      </LocaleContext.Provider>
+    </ThemeProvider>
+  );
+}
+
+export default App;
+```
+
+## Тёмная тема
+
+```tsx
+import { useState } from 'react';
+import { Calendar } from './components/Calendar/Calendar';
+import {
+  LocaleContext,
+  ruRU,
+} from './components/Calendar/locale';
+import { ThemeProvider } from './theme/ThemeProvider';
+
+function App() {
+  const [date, setDate] = useState<Date | null>(
+    new Date(2026, 10, 15),
+  );
+
+  const [month, setMonth] = useState<Date>(
+    new Date(2026, 10, 1),
+  );
+
+  return (
+    <ThemeProvider theme="dark">
+      <LocaleContext.Provider value={ruRU}>
+        <div dir={ruRU.dir}>
+          <Calendar
+            value={date}
+            onValueChange={setDate}
+            month={month}
+            onMonthChange={setMonth}
+          />
+        </div>
+      </LocaleContext.Provider>
+    </ThemeProvider>
+  );
+}
+
+export default App;
+```
+
+## Как получить выбранную дату
+
+`onValueChange` вызывается при клике по дню и получает объект `Date`.
+Дата в колбэке — это начало выбранного дня (часы, минуты и секунды — нули).
+
+```tsx
+const [date, setDate] = useState<Date | null>(null);
+
+<Calendar
+  value={date}
+  onValueChange={(nextDate) => {
+    setDate(nextDate);
+    console.log('Выбрано:', nextDate.toISOString());
+  }}
+  month={month}
+  onMonthChange={setMonth}
+/>
+```
+
+## Ограничения дат
+
+```tsx
+<Calendar
+  value={date}
+  onValueChange={setDate}
+  month={month}
+  onMonthChange={setMonth}
+  minDate={new Date(2026, 11, 5)}
+  maxDate={new Date(2026, 11, 25)}
+  isDateDisabled={(day) => day.getDay() === 0}
+/>
+```
